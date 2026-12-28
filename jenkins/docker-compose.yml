@@ -4,10 +4,9 @@ services:
     image: local-jenkins-docker:lts
     container_name: my-jenkins
     restart: unless-stopped
-    # 映射到本地 8090 端口（避开业务服务的 8080 端口）
+    # 映射到本地 18080 端口（避开 Windows 系统占用的 8090 和 Hyper-V 保留的高位 50000 端口）
     ports:
-      - "8090:8080"
-      - "50000:50000"
+      - "18080:8080"
     volumes:
       # 1. 持久化保存 Jenkins 的账号、插件和任务配置（删容器也不丢）
       - jenkins_home:/var/jenkins_home

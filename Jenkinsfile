@@ -14,12 +14,12 @@ pipeline {
             }
         }
 
-        stage('3. 自动替换部署容器 (8088端口)') {
+        stage('3. 自动替换部署容器 (18000端口)') {
             steps {
                 sh '''
                     docker rm -f my-app-jenkins || true
                     docker run -d --name my-app-jenkins \
-                      -p 8088:8000 \
+                      -p 18000:8000 \
                       -e APP_ENV="Jenkins自动部署 (构建号 #${BUILD_NUMBER})" \
                       -v training-jenkins-data:/app/data \
                       training-app:jenkins
