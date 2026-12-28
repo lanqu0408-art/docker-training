@@ -1,0 +1,5 @@
+{
+  "site_title": "🐳 Docker 挂载与 Restart 实验面板",
+  "theme_color": "#dfdsfdf",
+  "announcement": "这是 config/settings.json 里的初始公告，试着改掉它再 docker restart！"
+}

@@ -1,0 +1,13 @@
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# PyCharm 编辑器本地个人配置
+.idea/
+
+# 本地运行产生的数据目录与环境变量密码文件（不要传到 GitHub！）
+data/
+.env

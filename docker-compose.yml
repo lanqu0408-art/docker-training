@@ -1,0 +1,26 @@
+services:
+  # 服务名称（可自定义，比如 web 或 app）
+  web:
+    # 相当于 docker build -t training-app:v2 .
+    build: .
+    image: training-app:v2
+
+    # 相当于 --name my-app
+    container_name: my-app
+
+    # 相当于 -p 8080:8000（宿主机端口:容器端口）
+    ports:
+      - "8080:8000"
+
+    # 相当于 -v 挂载目录（Compose 里可以直接用 ./ 相对路径，非常清爽！）
+    volumes:
+      - ./src:/app/src
+      - ./config:/app/config
+      - ./data:/app/data
+
+    # 相当于 -e 注入环境变量（也可以用 env_file: [.env] 批量引入）
+    environment:
+      - APP_ENV=compose-production
+
+    # 服务器重启或容器意外崩溃时自动拉起（生产环境必加）
+    restart: unless-stopped
