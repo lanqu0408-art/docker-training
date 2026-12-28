@@ -5,9 +5,9 @@
 保存后执行 `docker restart my-app`，刷新网页即可看到“修改代码 + restart 成功”的验证提示！
 """
 
-CODE_VERSION = "v3.0"
+CODE_VERSION = "v4.0"
 
 
 def get_custom_message() -> str:
     # 👇 试着把下面这句话改成任意内容，保存后执行 docker restart my-app
-    return "你好！这是来自 src/handler.py 的初始业务逻辑 (v3.0)"
+    return "你好！这是来自 src/handler.py 的初始业务逻辑 (v4.0)"
