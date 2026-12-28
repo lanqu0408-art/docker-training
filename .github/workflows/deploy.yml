@@ -1,0 +1,27 @@
+name: Auto Deploy to Server
+
+# 触发条件：每当你往 master（或 main）分支 Push 代码时自动执行
+on:
+  push:
+    branches:
+      - master
+      - main
+  # 支持在 GitHub 网页 Actions 页面手动点击按钮触发测试
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH 登录服务器并自动拉取代码更新 Docker
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          port: 22  # 如果你服务器的 SSH 端口不是默认 22，改成对应端口号
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          script_stop: true
+          script: |
+            cd /root/docker_project/docker_training
+            git pull
+            docker compose up -d --build --remove-orphans

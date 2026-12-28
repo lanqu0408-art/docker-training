@@ -1,0 +1,20 @@
+services:
+  jenkins:
+    build: .
+    image: local-jenkins-docker:lts
+    container_name: my-jenkins
+    restart: unless-stopped
+    # 映射到本地 8090 端口（避开业务服务的 8080 端口）
+    ports:
+      - "8090:8080"
+      - "50000:50000"
+    volumes:
+      # 1. 持久化保存 Jenkins 的账号、插件和任务配置（删容器也不丢）
+      - jenkins_home:/var/jenkins_home
+      # 2. 核心魔法：把宿主机 Docker 引擎通信管道挂给 Jenkins，让它能指挥本地 Docker 打镜像、起容器
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - TZ=Asia/Shanghai
+
+volumes:
+  jenkins_home:
