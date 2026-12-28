@@ -9,10 +9,12 @@ env/
 data/
 .env
 
-# 忽略 Git、CI 配置、Compose 文件和编辑器目录
+# 忽略 Git、CI 配置、Jenkins 配置、Compose 文件和编辑器目录
 .git/
 .gitignore
 .github/
+jenkins/
+Jenkinsfile
 docker-compose.yml
 README.md
 .vscode/
