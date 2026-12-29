@@ -5,9 +5,11 @@ __pycache__/
 venv/
 env/
 
-# 忽略本地运行时产生的数据目录和环境变量文件（避免敏感信息打入镜像）
+# 忽略本地运行时产生的数据目录、离线镜像包和环境变量文件
 data/
 .env
+*.tar
+*.tar.gz
 
 # 忽略 Git、CI 配置、Jenkins 配置、Compose 文件和编辑器目录
 .git/

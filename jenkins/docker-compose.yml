@@ -14,6 +14,8 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - TZ=Asia/Shanghai
+      # 针对 1核1G + Swap 小内存云服务器的专属瘦身优化（限制 JVM 堆内存上限 450M + 单核低开销垃圾回收）
+      - JAVA_OPTS=-Xms128m -Xmx450m -XX:MaxMetaspaceSize=220m -XX:+UseSerialGC -Dhudson.model.UsageStatistics.disabled=true
 
 volumes:
   jenkins_home:

@@ -11,3 +11,7 @@ env/
 # 本地运行产生的数据目录与环境变量密码文件（不要传到 GitHub！）
 data/
 .env
+
+# 导出的离线 Docker 镜像压缩包（体积几百 MB，绝不能传到 GitHub！）
+*.tar
+*.tar.gz
